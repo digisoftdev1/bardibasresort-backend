@@ -44,8 +44,9 @@ class CommonSectionService
      */
     public function update(PageCommonSection $section, array $data, array $files): void
     {
+        
         $section->update([
-            'section_type' => $data['section_type'] ?? $section->section_type,
+            'section_type' => array_key_exists('section_type', $data)? ($data['section_type'] ?: null): $section->section_type,
             'section_identifier' => $data['section_identifier'] ?? $section->section_identifier,
             'section_title' => $data['section_title'] ?? $section->section_title,
             'heading' => $data['heading'] ?? $section->heading,
