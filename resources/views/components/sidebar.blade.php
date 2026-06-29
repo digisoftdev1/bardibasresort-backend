@@ -22,43 +22,7 @@
                 Dashboard
             </a>
 
-            <div x-data="{ open: false }">
-                <button @click="open = !open"
-                    class="w-full flex items-center justify-between px-4 py-3 text-white rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition-colors">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-box-open"></i>
-                        Packages
-                    </div>
-                    <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transition-transform" fill="none"
-                        stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
-                        </path>
-                    </svg>
-                </button>
-                <div x-show="open" x-collapse class="ml-8 mt-2 space-y-1">
-                    <a href="{{ route('packages.create') }}"
-                        class="block px-4 py-2 text-sm text-gray-200 rounded hover:bg-gray-500">
-                        Add New Package
-                    </a>
-                    <a href="{{ route('packages.index') }}"
-                        class="block px-4 py-2 text-sm text-gray-200 rounded hover:bg-gray-500">
-                        List All Packages
-                    </a>
-                    <a href="{{ route('currencies.index') }}"
-                        class="block px-4 py-2 text-sm text-gray-200 rounded hover:bg-gray-500">
-                        Currencies
-                    </a>
-                    <a href="{{ route('package-galleries.index') }}"
-                        class="block px-4 py-2 text-sm text-gray-200 rounded hover:bg-gray-500">
-                        Gallery
-                    </a>
 
-                    <a href="{{ route('package-faqs.index') }}"
-                        class="block px-4 py-2 text-sm text-gray-200 rounded hover:bg-gray-500">
-                        FAQ's
-                    </a>
-                </div>
-            </div>
 
             <div x-data="{ open: false }">
                 <button @click="open = !open"
@@ -159,6 +123,10 @@
                         class="block px-4 py-2 text-sm text-gray-200 rounded hover:hover:bg-gray-500">Add Room</a>
                     <a href="{{ route('roomgallery.index') }}"
                         class="block px-4 py-2 text-sm text-gray-200 rounded hover:hover:bg-gray-500">Room Gallery</a>
+                    <a href="{{ route('currencies.index') }}"
+                        class="block px-4 py-2 text-sm text-gray-200 rounded hover:bg-gray-500">
+                        Currencies
+                    </a>
                 </div>
             </div>
 

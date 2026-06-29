@@ -23,7 +23,7 @@ class DashboardService
         return [
             'total_rooms' => Room::count(),
             'total_blogs' => Blog::count(),
-            'total_packages' => Package::count(),
+           
             'total_activities' => ExperienceActivity::count(),
             'total_testimonials' => Testimonial::count(),
             'total_services' => Service::count(),
@@ -43,7 +43,6 @@ class DashboardService
         return [
             'recent_rooms' => Room::latest()->take(5)->get(['id', 'room_name as title', 'created_at']),
             'recent_blogs' => Blog::latest()->take(5)->get(['id', 'blog_title as title', 'created_at']),
-            'recent_packages' => Package::latest()->take(5)->get(['id', 'name as title', 'created_at']),
             'recent_messages' => CustomerMessage::latest()->take(5)->get(['id', 'subject as title', 'name', 'status', 'created_at']),
         ];
     }

@@ -20,8 +20,6 @@ Route::prefix('v1')
         Route::get('/blogs/{slug}', [\App\Http\Controllers\Api\V1\BlogApiController::class, 'show']);
         Route::get('/rooms', [\App\Http\Controllers\Api\V1\RoomApiController::class, 'index']);
         Route::get('/rooms/{slug}', [\App\Http\Controllers\Api\V1\RoomApiController::class, 'show']);
-        Route::get('/packages', [\App\Http\Controllers\Api\V1\PackageApiController::class, 'index']);
-        Route::get('/packages/{slug}', [\App\Http\Controllers\Api\V1\PackageApiController::class, 'show']);
         Route::get('/activities', [\App\Http\Controllers\Api\V1\ExperienceActivityApiController::class, 'index']);
         Route::get('/activities/{slug}', [\App\Http\Controllers\Api\V1\ExperienceActivityApiController::class, 'show']);
         Route::post('/customer-messages', [CustomerMessageController::class, 'store']);

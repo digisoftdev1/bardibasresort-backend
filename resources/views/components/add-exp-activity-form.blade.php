@@ -69,18 +69,9 @@
 
                 <div class="p-6 space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-1">
-                            <label class="text-sm font-medium text-gray-700">Name <span
-                                    class="text-red-500">*</span></label>
-                            <input type="text" name="name" x-model="name"
-                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 @error('name') border-red-500 @enderror"
-                                placeholder="Attraction or Experience name" required>
-                            @error('name')
-                                <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
-                            @enderror
-                        </div>
 
-                        <div class="space-y-1">
+
+                        {{-- <div class="space-y-1">
                             <label class="text-sm font-medium text-gray-700">Category <span
                                     class="text-red-500">*</span></label>
                             <select name="category_id"
@@ -98,10 +89,18 @@
                             @error('category_id')
                                 <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
                             @enderror
-                        </div>
+                        </div> --}}
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="space-y-1">
+                            <label class="text-sm font-medium text-gray-700">Name <span
+                                    class="text-red-500">*</span></label>
+                            <input type="text" name="name" x-model="name"
+                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500 @error('name') border-red-500 @enderror"
+                                placeholder="Attraction or Experience name" required>
+
+                        </div>
                         <div class="space-y-1">
                             <label class="text-sm font-medium text-gray-700">Difficulty <span
                                     class="text-red-500">*</span></label>
@@ -116,12 +115,13 @@
                                 class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500"
                                 placeholder="e.g., 2-3 Hours" required>
                         </div>
-                        <div class="space-y-1">
+                        {{-- <div class="space-y-1">
                             <label class="text-sm font-medium text-gray-700">Best Time</label>
                             <input type="text" name="best_time" x-model="best_time"
                                 class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-indigo-500"
                                 placeholder="e.g., Spring & Autumn">
-                        </div>
+                        </div> --}}
+
                     </div>
                 </div>
             </section>

@@ -103,11 +103,7 @@ Route::middleware('auth')->group(function () {
     Route::post('activity-package-categories', [ActivityPackageCategoryController::class, 'store'])->name('activity-package-categories.store');
     Route::get('activity-package-categories', [ActivityPackageCategoryController::class, 'index'])->name('activity-package-categories.index');
 
-    Route::resource('packages', \App\Http\Controllers\PackageController::class);
-    Route::get('package-galleries', [\App\Http\Controllers\PackageGalleryController::class, 'index'])->name('package-galleries.index');
-    Route::post('package-galleries/{package}', [\App\Http\Controllers\PackageGalleryController::class, 'store'])->name('package-galleries.store');
-    Route::get('package-faqs', [\App\Http\Controllers\PackageFaqController::class, 'index'])->name('package-faqs.index');
-    Route::post('package-faqs/{package}', [\App\Http\Controllers\PackageFaqController::class, 'store'])->name('package-faqs.store');
+
     Route::resource('currencies', \App\Http\Controllers\CurrencyController::class);
 
 
