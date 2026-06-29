@@ -7,6 +7,7 @@ use App\Http\Resources\Api\V1\ExperienceActivityListResource;
 use App\Http\Resources\Api\V1\ExperienceActivityDetailResource;
 use App\Services\Api\V1\ExperienceActivityApiService;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use OpenApi\Attributes as OA;
 
 class ExperienceActivityApiController extends Controller
@@ -25,11 +26,12 @@ class ExperienceActivityApiController extends Controller
             new OA\Response(response: 200, description: "Paginated list of activities")
         ]
     )]
-    public function index(Request $request)
-    {
-        $activities = $this->service->list($request->only(['category']));
-        return ExperienceActivityListResource::collection($activities);
-    }
+  public function index(Request $request)
+{
+    $activities = $this->service->list();
+
+    return ExperienceActivityListResource::collection($activities);
+}
 
     #[OA\Get(
         path: "/activities/{slug}",

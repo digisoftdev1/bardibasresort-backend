@@ -51,7 +51,19 @@
             </div>
         </footer>
     </div>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.bg-green-100.text-green-800.border.border-green-300')
+                .forEach(el => {
+                    setTimeout(() => {
+                        el.style.transition = 'opacity .3s ease';
+                        el.style.opacity = '0';
+                        setTimeout(() => el.remove(), 300);
+                    }, 3000);
+                });
+        });
+    </script>
     @stack('scripts')
 </body>
 

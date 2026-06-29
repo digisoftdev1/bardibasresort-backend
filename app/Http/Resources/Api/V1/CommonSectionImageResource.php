@@ -11,7 +11,7 @@ class CommonSectionImageResource extends JsonResource
     public function toArray($request): array
     {
         return [
-                        'image_path' => $this->image_path? Storage::disk('public')->url($this->image_path) : null,
+                        'image_path' => $this->image_path? Storage::url($this->image_path) : null,
 
             'order' => $this->order,
         ];

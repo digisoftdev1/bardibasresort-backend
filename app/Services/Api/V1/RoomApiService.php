@@ -23,7 +23,7 @@ class RoomApiService
      */
     public function findBySlug(string $slug): ?Room
     {
-        $room = Room::with(['currency', 'amenities', 'specialFeatures', 'beds', 'gallery'])
+        $room = Room::with(['currency', 'amenities', 'beds', 'gallery'])
             ->where('slug', $slug)
             ->first();
 

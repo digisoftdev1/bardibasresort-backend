@@ -18,7 +18,6 @@ class RoomDetailResource extends JsonResource
             'id' => $this->id,
             'room_name' => $this->room_name,
             'slug' => $this->slug,
-            'headline' => $this->headline,
             'occupancy' => $this->occupancy,
             'price' => (float) $this->price,
             'currency' => $this->currency ? [
@@ -39,15 +38,7 @@ class RoomDetailResource extends JsonResource
                     ];
                 });
             }),
-            'special_features' => $this->whenLoaded('specialFeatures', function() {
-                return $this->specialFeatures->map(function ($feature) {
-                    return [
-                        'id' => $feature->id,
-                        'name' => $feature->name,
-                        'icon' => $feature->icon,
-                    ];
-                });
-            }),
+           
             'beds' => $this->whenLoaded('beds', function() {
                 return $this->beds->map(function ($bed) {
                     return [

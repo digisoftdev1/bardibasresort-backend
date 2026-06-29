@@ -14,7 +14,6 @@ return new class extends Migration {
             $table->id();
             $table->string('room_name', 100);
             $table->string('slug', 100)->unique();
-            $table->string('headline', 100)->nullable();
             $table->unsignedTinyInteger('occupancy')->default(1);
             $table->foreignId('currency_id')->constrained('currencies')->restrictOnDelete();
             $table->decimal('price', 10, 2);

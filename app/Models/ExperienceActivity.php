@@ -11,28 +11,20 @@ class ExperienceActivity extends Model
         'name',
         'slug',
         'excerpt',
-        'duration',
         'difficulty_level',
         'highlights',
         'overview',
-        'category_id',
         'featured_image',
         'status',
         'is_featured',
         'created_by',
         'updated_by',
-        'best_time',
     ];
 
     protected $casts = [
         'highlights' => 'array',
         'is_featured' => 'boolean',
     ];
-
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(ActivityPackageCategory::class, 'category_id');
-    }
 
     public function creator(): BelongsTo
     {

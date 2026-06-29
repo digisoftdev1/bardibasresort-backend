@@ -32,8 +32,6 @@ class RoomService
         $this->handleFeaturedImage($request, $room);
         $this->syncAmenities($room, $validated['amenities'] ?? []);
         $this->syncBeds($room, $validated['beds'] ?? []);
-        $this->syncSpecialFeatures($room, $validated['special_features'] ?? []);
-
         return $room;
     }
 
@@ -71,8 +69,7 @@ class RoomService
         $room->beds()->delete();
         $this->syncBeds($room, $validated['beds'] ?? []);
 
-        $room->specialFeatures()->delete();
-        $this->syncSpecialFeatures($room, $validated['special_features'] ?? []);
+
 
         return $room;
     }
@@ -99,7 +96,6 @@ class RoomService
 
         $room->amenities()->detach();
         $room->beds()->delete();
-        $room->specialFeatures()->delete();
         $room->delete();
     }
 
@@ -154,13 +150,5 @@ class RoomService
         }
     }
 
-    /**
-     * Create special feature records for the given room.
-     */
-    private function syncSpecialFeatures(Room $room, array $features): void
-    {
-        foreach ($features as $feature) {
-            $room->specialFeatures()->create(['feature' => $feature]);
-        }
-    }
+   
 }

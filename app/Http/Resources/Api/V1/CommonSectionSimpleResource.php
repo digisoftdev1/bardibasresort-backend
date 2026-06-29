@@ -32,7 +32,6 @@ class CommonSectionSimpleResource extends JsonResource
         'order'         => $this->order,
         'section_type'  => $this->section_type,
         'section_title' => $this->section_title,
-        'heading'       => $this->heading,
         'description'   => $this->description,
         'cta_buttons'   => CommonSectionCtaButtonResource::collection($this->whenLoaded('ctaButtons')),
         'images'        => CommonSectionImageResource::collection($this->whenLoaded('images')),
@@ -63,7 +62,6 @@ class CommonSectionSimpleResource extends JsonResource
             'testimonials'        => $this->resolveTestimonials($fields),
             'featured_blogs'      => $this->resolveBlogs($fields),
             'featured_activities' => $this->resolveActivities($fields),
-            'featured_packages'   => $this->resolvePackages($fields),
             'gallery'             => $this->resolveGallery($fields),
             'contact'             => $this->resolveContact($fields),
             default               => [],
@@ -75,7 +73,6 @@ class CommonSectionSimpleResource extends JsonResource
         $query = Room::query();
         if (in_array('amenities', $fields))       $query->with('amenities');
         if (in_array('beds', $fields))            $query->with('beds');
-        if (in_array('special_features', $fields)) $query->with('specialFeatures');
         if (in_array('gallery', $fields))          $query->with('gallery');
 
         return $query->get()->map(fn($item) => (new RoomResource($item, $fields))->toArray(request()))->toArray();
@@ -107,14 +104,6 @@ class CommonSectionSimpleResource extends JsonResource
         return $query->get()->map(fn($item) => (new ActivityResource($item, $fields))->toArray(request()))->toArray();
     }
 
-    protected function resolvePackages(array $fields): array
-    {
-        $query = Package::query();
-        if (in_array('category', $fields)) $query->with('category');
-        if (in_array('gallery', $fields))  $query->with('gallery');
-
-        return $query->get()->map(fn($item) => (new PackageResource($item, $fields))->toArray(request()))->toArray();
-    }
 
     protected function resolveGallery(array $fields): array
     {

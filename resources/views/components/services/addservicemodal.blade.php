@@ -37,11 +37,11 @@
                         icon: '',
                         serviceName: ''
                     },
-                                       icons: [
+                    icons: [
                         { name: 'wifi', label: 'WiFi' },
                         { name: 'desktop', label: 'Projector' },
                         { name: 'microphone', label: 'Microphone' },
-                        { name: 'volume-up', label: 'Speaker' }, 
+                        { name: 'volume-up', label: 'Speaker' },
                         { name: 'tv', label: 'Monitor/TV' },
                         { name: 'video', label: 'Video Camera' },
                         { name: 'camera', label: 'Webcam' },
@@ -73,6 +73,15 @@
                         { name: 'compass', label: 'Compass' },
                         { name: 'tshirt', label: 'Shirt' },
                         { name: 'chalkboard-teacher', label: 'Presentation' },
+                        { name: 'bed', label: 'Bed Double' },
+                        { name: 'binoculars', label: 'Binoculars' },
+                        { name: 'concierge-bell', label: 'Concierge Bell' },
+                        { name: 'sailboat', label: 'Sailboat' },
+                        { name: 'award', label: 'Badge Check' },
+                        { name: 'handshake', label: 'Heart Handshake' },
+                        { name: 'leaf', label: 'Leaf' },
+                
+                
                     ],
                     selectIcon(icon) {
                         this.selectedIcon = icon;

@@ -57,7 +57,8 @@
                 icon: service.icon,
                 status: service.status
             };
-            this.editServiceRoute = `/admin/services/${service.id}`;
+            this.editServiceRoute = '{{ route('services.update', ['service' => '__ID__']) }}'
+                .replace('__ID__', service.id);
             this.showEditModal = true;
     
             this.$nextTick(() => {
@@ -182,8 +183,10 @@
                                                     Edit
                                                 </button>
 
-                                                <form :action="'/admin/services/' + service.id" method="POST"
-                                                    class="inline">
+                                                <form
+                                                    :action="'{{ route('services.destroy', ['service' => '__ID__']) }}'.replace(
+                                                        '__ID__', service.id)"
+                                                    method="post" class="inline">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit"

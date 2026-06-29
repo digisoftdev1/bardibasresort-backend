@@ -28,8 +28,7 @@ class ExperienceActivityController extends Controller
     public function create()
     {
         $featuredCount = ExperienceActivity::where('is_featured', 1)->count();
-        $categories = ActivityPackageCategory::orderBy('name')->get();
-        return view('experience&Activities.create', ['activity' => null, 'featuredCount' => $featuredCount, 'categories' => $categories]);
+        return view('experience&Activities.create', ['activity' => null, 'featuredCount' => $featuredCount]);
     }
 
     public function store(StoreExperienceActivityRequest $request)
@@ -40,14 +39,14 @@ class ExperienceActivityController extends Controller
         if ($isFeatured && !$this->service->canFeature($featuredCount, false)) {
             return redirect()->back()
                 ->withInput()
-                ->with('error', 'Maximum 6 experiences/activities can be featured at a time.');
+                ->with('error', 'Maximum 6 experiences/attractions can be featured at a time.');
         }
 
         DB::beginTransaction();
         try {
             $this->service->create($validated, $request);
             DB::commit();
-            return redirect()->route('experience-activities.index')->with('success', 'Activity/Experience created successfully.');
+            return redirect()->route('experience-activities.index')->with('success', 'Attraction/Experience created successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Failed to create: ' . $e->getMessage());
@@ -57,8 +56,7 @@ class ExperienceActivityController extends Controller
     public function edit(ExperienceActivity $experienceActivity)
     {
         $featuredCount = ExperienceActivity::where('is_featured', 1)->count();
-        $categories = ActivityPackageCategory::orderBy('name')->get();
-        return view('experience&Activities.create', ['activity' => $experienceActivity, 'featuredCount' => $featuredCount, 'categories' => $categories]);
+        return view('experience&Activities.create', ['activity' => $experienceActivity, 'featuredCount' => $featuredCount]);
     }
 
     public function update(UpdateExperienceActivityRequest $request, ExperienceActivity $experienceActivity)
@@ -69,14 +67,14 @@ class ExperienceActivityController extends Controller
         if ($isFeatured && !$experienceActivity->is_featured && !$this->service->canFeature($featuredCount, false)) {
             return redirect()->back()
                 ->withInput()
-                ->with('error', 'Maximum 6 experiences/activities can be featured at a time.');
+                ->with('error', 'Maximum 6 experiences/attractions can be featured at a time.');
         }
 
         DB::beginTransaction();
         try {
             $this->service->update($experienceActivity, $validated, $request);
             DB::commit();
-            return redirect()->route('experience-activities.index')->with('success', 'Activity/Experience updated successfully.');
+            return redirect()->route('experience-activities.index')->with('success', 'Attraction/Experience updated successfully.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withInput()->with('error', 'Failed to update: ' . $e->getMessage());
@@ -88,18 +86,6 @@ class ExperienceActivityController extends Controller
         if ($experienceActivity->featured_image) {
             Storage::disk('public')->delete($experienceActivity->featured_image);
         }
-
-        if ($experienceActivity->activitygallery) {
-            $photos = $experienceActivity->activitygallery->photos ?? [];
-            foreach ($photos as $photo) {
-                $diskPath = ltrim(str_replace('storage/', '', $photo), '/');
-                if (Storage::disk('public')->exists($diskPath)) {
-                    Storage::disk('public')->delete($diskPath);
-                }
-            }
-            $experienceActivity->activitygallery->delete();
-        }
-
         $experienceActivity->delete();
 
         return redirect()->route('experience-activities.index')->with('success', 'Deleted successfully.');

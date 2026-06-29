@@ -12,7 +12,6 @@ class Room extends Model
     protected $fillable = [
         'room_name',
         'slug',
-        'headline',
         'occupancy',
         'currency_id',
         'price',
@@ -69,10 +68,7 @@ class Room extends Model
             'room_amenity_id'
         );
     }
-    public function specialFeatures()
-    {
-        return $this->hasMany(RoomSpecialFeature::class, 'room_id');
-    }
+
     public function beds()
     {
         return $this->hasMany(RoomBed::class, 'room_id');

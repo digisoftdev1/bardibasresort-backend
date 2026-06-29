@@ -31,8 +31,6 @@ class ActivityResource extends JsonResource
                 'excerpt'          => $this->excerpt ?? null,
                 'duration'         => $this->duration ?? null,
                 'difficulty_level' => $this->difficulty_level ?? null,
-                'best_time'        => $this->best_time ?? null,
-                'category'         => $this->category?->name ?? null,
                 default            => null,
             };
         }

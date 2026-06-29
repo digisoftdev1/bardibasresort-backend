@@ -26,7 +26,7 @@ class HeroSliderImageResource extends JsonResource
         return [
             'id'            => $this->id,
                        'image_url' => $this->image_path
-    ? Storage::url($this->image_path)
+    ? asset('storage/' . $this->image_path)
     : null,
 
             'section_title' => $this->section_title,

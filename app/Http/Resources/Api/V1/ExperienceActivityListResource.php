@@ -20,8 +20,7 @@ class ExperienceActivityListResource extends JsonResource
             'excerpt' => $this->excerpt,
             'duration' => $this->duration,
             'difficulty_level' => $this->difficulty_level,
-            'best_time' => $this->best_time,
-            'category' => $this->category ? $this->category->name : null,
+           
             'featured_image' => $this->featured_image ? asset('storage/' . $this->featured_image) : null,
         ];
     }

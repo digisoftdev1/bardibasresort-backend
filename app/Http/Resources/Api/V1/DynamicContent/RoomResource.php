@@ -28,7 +28,7 @@ class RoomResource extends JsonResource
             $data[$field] = match ($field) {
                 'featured_image'   => $this->featured_image ? asset('storage/' . $this->featured_image) : null,
                 'room_name'        => $this->room_name ?? null,
-                'headline'         => $this->headline ?? null,
+              
                 'occupancy'        => $this->occupancy ?? null,
                 'room_size'        => $this->room_size ?? null,
                 'price'            => $this->price ?? null,
@@ -37,7 +37,7 @@ class RoomResource extends JsonResource
                 'description'      => $this->description ?? null,
                 'amenities'        => $this->amenities?->pluck('name')->toArray() ?? [],
                 'beds'             => $this->beds?->map(fn($b) => ['type' => $b->type, 'count' => $b->count])->toArray() ?? [],
-                'special_features' => $this->specialFeatures?->pluck('name')->toArray() ?? [],
+             
                 'gallery'          => $this->gallery && is_array($this->gallery->photos) 
                     ? array_map(fn($p) => asset('storage/' . $p), $this->gallery->photos) 
                     : [],

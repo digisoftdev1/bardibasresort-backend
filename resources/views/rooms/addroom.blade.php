@@ -170,20 +170,7 @@
                         <div class="md:col-span-2 mt-4">
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-                                <!-- Headline -->
-                                <div>
-                                    <label for="headline" class="block text-sm font-medium text-gray-700 mb-2">
-                                        Headline <span class="text-red-500">*</span>
-                                    </label>
-                                    <input type="text" id="headline" name="headline"
-                                        value="{{ old('headline', $room->headline ?? '') }}"
-                                        placeholder="Enter room headline..."
-                                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
 
-                                    @error('headline')
-                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                    @enderror
-                                </div>
 
                                 <!-- Occupancy -->
                                 <div>
@@ -233,34 +220,34 @@
                                         <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                                     @enderror
                                 </div>
+                                <div>
+                                    <label for="room_size" class="block text-sm font-medium text-gray-700 mt-3 mb-2">
+                                        Room Size <span class="text-red-500">*</span>
+                                    </label>
+
+                                    <div class="flex rounded-lg shadow-sm">
 
 
-                            </div>
-                            <div>
-                                <label for="room_size" class="block text-sm font-medium text-gray-700 mt-3 mb-2">
-                                    Room Size <span class="text-red-500">*</span>
-                                </label>
-
-                                <div class="flex rounded-lg shadow-sm">
+                                        <input type="number" name="room_size" id="room_size" step="0.01"
+                                            min="0" placeholder="123"
+                                            class="w-34 px-4 py-2 border  border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                            required value="{{ old('room_size', $room->room_size ?? '') }}">
 
 
-                                    <input type="number" name="room_size" id="room_size" step="0.01"
-                                        min="0" placeholder="123"
-                                        class="w-34 px-4 py-2 border  border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                                        required value="{{ old('room_size', $room->room_size ?? '') }}">
+                                        <span
+                                            class="inline-flex items-center px-4 text-sm text-gray-600 bg-gray-50 border border-l-0 border-gray-300 rounded-r-lg">
+                                            Sq.ft.
+                                        </span>
+                                    </div>
 
-
-                                    <span
-                                        class="inline-flex items-center px-4 text-sm text-gray-600 bg-gray-50 border border-l-0 border-gray-300 rounded-r-lg">
-                                        Sq.ft.
-                                    </span>
+                                    @error('room_size')
+                                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                    @enderror
                                 </div>
-
-                                @error('room_size')
-                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                                @enderror
                             </div>
+
                         </div>
+
 
                         <div>
                             <label for="excerpt" class="block text-sm font-medium text-gray-700 mt-4 mb-2">
@@ -285,7 +272,7 @@
                         @enderror
 
 
-    
+
 
 
                         <!-- Amenities Section -->
@@ -429,40 +416,7 @@
 
                         <hr class="my-8">
 
-                        <!-- Special Features Section -->
-                        <div class="mb-8">
-                            <h3 class="text-lg font-semibold mb-4 text-gray-700">Special Features</h3>
 
-                            <!-- Hidden inputs for form submission -->
-                            <template x-for="(feature, index) in specialFeatures" :key="index">
-                                <input type="hidden" :name="'special_features[]'" :value="feature">
-                            </template>
-
-                            <!-- Display Features -->
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <template x-for="(feature, index) in specialFeatures" :key="index">
-                                    <span
-                                        class="inline-flex items-center gap-2 px-3 py-2 bg-green-50 text-green-700 rounded-md text-sm">
-                                        <i data-lucide="star" class="w-3 h-3 fill-current text-green-600"></i>
-                                        <span x-text="feature"></span>
-                                        <button type="button" @click="removeFeature(feature)"
-                                            class="ml-1 text-green-600 hover:text-red-600 transition-colors">
-                                            <i data-lucide="x" class="w-3 h-3"></i>
-                                        </button>
-                                    </span>
-                                </template>
-                            </div>
-
-                            <!-- Add Feature Form -->
-                            <div class="flex gap-2">
-                                <input type="text" x-model="newFeature" @keydown.enter.prevent="addFeature()"
-                                    placeholder="Add a special feature (e.g., Ocean View)"
-                                    class="flex-1 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" />
-                                <x-secondary-button type="button" @click="addFeature()">
-                                    <i data-lucide="plus" class="w-4 h-4"></i>
-                                </x-secondary-button>
-                            </div>
-                        </div>
 
 
                         <h3 class="text-lg font-semibold text-gray-900 mb-4">Publish</h3>

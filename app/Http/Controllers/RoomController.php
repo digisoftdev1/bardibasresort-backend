@@ -20,7 +20,7 @@ class RoomController extends Controller
     public function index()
     {
         $rooms = Room::with(['currency:id,sign'])
-            ->select('id', 'room_name', 'headline', 'currency_id', 'status', 'price', 'occupancy', 'featured_image')
+            ->select('id', 'room_name', 'currency_id', 'status', 'price', 'occupancy', 'featured_image')
             ->get();
 
         return view('rooms.allrooms', compact('rooms'));
@@ -65,7 +65,7 @@ class RoomController extends Controller
      */
     public function edit(string $id)
     {
-        $room         = Room::with(['amenities', 'beds', 'specialFeatures', 'currency'])->findOrFail($id);
+        $room         = Room::with(['amenities', 'beds', 'currency'])->findOrFail($id);
         $allAmenities = RoomAmenity::all();
         $currencies   = Currency::select('id', 'sign')->get();
 
@@ -81,15 +81,13 @@ class RoomController extends Controller
             'quantity' => $b->quantity,
         ]);
 
-        $roomSpecialFeatures = $room->specialFeatures->pluck('feature');
-
         return view('rooms.addroom', [
             'room'               => $room,
             'allAmenities'       => $allAmenities,
             'currencies'         => $currencies,
             'roomAmenities'      => $roomAmenities,
             'roomBeds'           => $roomBeds,
-            'roomSpecialFeatures'=> $roomSpecialFeatures,
+
         ]);
     }
 

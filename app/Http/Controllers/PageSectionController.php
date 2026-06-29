@@ -127,7 +127,6 @@ class PageSectionController extends Controller
                 'field_stats' => [
                     'featured_image' => \App\Models\Room::whereNotNull('featured_image')->exists(),
                     'room_name' => \App\Models\Room::whereNotNull('room_name')->exists(),
-                    'headline' => \App\Models\Room::whereNotNull('headline')->exists(),
                     'occupancy' => \App\Models\Room::whereNotNull('occupancy')->exists(),
                     'room_size' => \App\Models\Room::whereNotNull('room_size')->exists(),
                     'price' => \App\Models\Room::whereNotNull('price')->exists(),
@@ -136,7 +135,6 @@ class PageSectionController extends Controller
                     'description' => \App\Models\Room::whereNotNull('description')->exists(),
                     'amenities' => \Illuminate\Support\Facades\DB::table('room_amenity_pivots')->exists(),
                     'beds' => \App\Models\RoomBed::exists(),
-                    'special_features' => \App\Models\RoomSpecialFeature::exists(),
                     'gallery' => \App\Models\RoomGallery::exists(),
                 ]
             ],
@@ -184,27 +182,9 @@ class PageSectionController extends Controller
                     'excerpt' => \App\Models\ExperienceActivity::whereNotNull('excerpt')->exists(),
                     'duration' => \App\Models\ExperienceActivity::whereNotNull('duration')->exists(),
                     'difficulty_level' => \App\Models\ExperienceActivity::whereNotNull('difficulty_level')->exists(),
-                    'best_time' => \App\Models\ExperienceActivity::whereNotNull('best_time')->exists(),
-                    'category' => \App\Models\ExperienceActivity::whereNotNull('category_id')->exists(),
                 ]
             ],
-            'featured_packages' => [
-                'count' => \App\Models\Package::count(),
-                'create_url' => route('packages.create'),
-                'label' => 'Packages',
-                'field_stats' => [
-                    'featured_image' => \App\Models\Package::whereNotNull('featured_image')->exists(),
-                    'name' => \App\Models\Package::whereNotNull('name')->exists(),
-                    'duration' => \App\Models\Package::whereNotNull('duration')->exists(),
-                    'grade' => \App\Models\Package::whereNotNull('grade')->exists(),
-                    'best_for' => \App\Models\Package::whereNotNull('best_for')->exists(),
-                    'price' => \App\Models\Package::whereNotNull('price')->exists(),
-                    'currency' => \App\Models\Package::whereNotNull('currency_id')->exists(),
-                    'excerpt' => \App\Models\Package::whereNotNull('excerpt')->exists(),
-                    'category' => \App\Models\Package::whereNotNull('category_id')->exists(),
-                    'gallery' => \App\Models\PackageGallery::exists(),
-                ]
-            ],
+            
             'gallery' => [
                 'count' => \App\Models\GalleryCategory::count(),
                 'create_url' => route('gallery-categories.index'),

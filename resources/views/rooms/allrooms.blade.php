@@ -12,7 +12,18 @@
          <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
              <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                  <div class="p-6 text-gray-900">
+                     @if (session('success'))
+                         <div class="mb-4 p-4 rounded-lg bg-green-100 text-green-800 border border-green-300">
+                             {{ session('success') }}
+                         </div>
+                     @endif
 
+                     <!-- Error Alert -->
+                     @if (session('error'))
+                         <div class="mb-4 p-4 rounded-lg bg-red-100 text-red-800 border border-red-300">
+                             {{ session('error') }}
+                         </div>
+                     @endif
                      <!-- Top controls -->
                      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                          <!-- Entries select -->

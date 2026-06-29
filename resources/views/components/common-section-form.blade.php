@@ -29,7 +29,6 @@
         'testimonials' => 'Testimonials',
         'featured_blogs' => 'Featured Blogs',
         'featured_activities' => 'Featured Activities',
-        'featured_packages' => 'Featured Packages',
         'gallery' => 'Gallery',
     ];
 
@@ -41,7 +40,6 @@
         'accommodation' => [
             'featured_image' => 'Featured Image',
             'room_name' => 'Room Name',
-            'headline' => 'Headline',
             'occupancy' => 'Occupancy',
             'room_size' => 'Room Size',
             'price' => 'Price',
@@ -50,7 +48,6 @@
             'description' => 'Description',
             'amenities' => 'Amenities',
             'beds' => 'Beds',
-            'special_features' => 'Special Features',
             'gallery' => 'Gallery',
         ],
         'services' => [
@@ -78,8 +75,6 @@
             'excerpt' => 'Excerpt',
             'duration' => 'Duration',
             'difficulty_level' => 'Difficulty Level',
-            'best_time' => 'Best Time',
-            'category' => 'Category',
         ],
         'featured_packages' => [
             'featured_image' => 'Featured Image',
